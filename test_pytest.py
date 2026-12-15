@@ -1,6 +1,6 @@
 import math
 import pytest
-from task6 import Quaternion
+from task_6_quaternions import Quaternion
 
 
 def test_arithmetic():
