@@ -3,6 +3,7 @@ import math
 class Quaternion:
     def __init__(self, a, b, c, d):
         self.q = (a, b, c, d)
+        self._inverse = None
 
     def __add__(self, other):
         a1, b1, c1, d1 = self.q
@@ -31,11 +32,13 @@ class Quaternion:
         return math.sqrt(a*a + b*b + c*c + d*d)
     
     def inverse(self):
-            n = self.norm()
-            if n == 0:
+        if self._inverse is None:
+            a, b, c, d = self.q
+            n2 = a*a + b*b + c*c + d*d
+            if n2 == 0:
                 raise ValueError("Нулевой кватернион не имеет обратного")
-            a, b, c, d = self.conjugate().q
-            return Quaternion(a/n**2, b/n**2, c/n**2, d/n**2)
+            self._inverse = Quaternion(a/n2, -b/n2, -c/n2, -d/n2)
+        return self._inverse
 
     @staticmethod
     def from_axis_angle(axis, angle):
@@ -87,6 +90,7 @@ q5 = Quaternion.from_axis_angle((1, 0, 0), 90)
 
 print(q6.inverse())
 print(q6 * q6.inverse())
+print(q6.inverse() is q6.inverse())
 
 print(q3.rotate((1, 0, 0)))
 print(q4.rotate((1, 0, 0)))
