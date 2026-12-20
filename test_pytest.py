@@ -41,3 +41,7 @@ def test_rotation_composition():
 
     assert composed == pytest.approx((0, 0, 1))
     assert composed == pytest.approx(sequential)
+
+def test_inverse_cache():
+    q = Quaternion(1, 1, 1, 1)
+    assert q.inverse() is q.inverse()
